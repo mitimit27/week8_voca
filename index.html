@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flora and Ulysses - Week 8 Vocabulary Test</title>
+    <style>
+        :root {
+            --primary-color: #0f172a; /* Slate 900 */
+            --accent-color: #0284c7;  /* Sky 600 */
+            --success-color: #16a34a; /* Green 600 */
+            --error-color: #dc2626;   /* Red 600 */
+            --bg-color: #f8fafc;      /* Slate 50 */
+            --card-color: #ffffff;
+            --text-color: #334155;    /* Slate 700 */
+        }
+
+        body {
+            font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .test-container {
+            width: 100%;
+            max-width: 600px;
+            background: var(--card-color);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 30px 25px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            margin: 8px 0 0 0;
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        .progress-container {
+            height: 6px;
+            background-color: #e2e8f0;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--accent-color);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .quiz-body {
+            padding: 30px;
+            flex-grow: 1;
+        }
+
+        .question-meta {
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .context-box {
+            font-size: 0.85rem;
+            color: #64748b;
+            background-color: #f1f5f9;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            line-height: 1.45;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            line-height: 1.4;
+            color: #0f172a;
+            margin-bottom: 25px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-button {
+            padding: 16px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background-color: #ffffff;
+            cursor: pointer;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: all 0.2s ease;
+        }
+
+        .option-button:hover:not(:disabled) {
+            border-color: var(--accent-color);
+            background-color: #f0f9ff;
+        }
+
+        .option-button.correct {
+            background-color: #dcfce7;
+            border-color: var(--success-color);
+            color: #15803d;
+        }
+
+        .option-button.wrong {
+            background-color: #fee2e2;
+            border-color: var(--error-color);
+            color: #b91c1c;
+        }
+
+        .control-area {
+            padding: 10px 30px 30px 30px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .next-button {
+            padding: 14px 28px;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+            transition: background-color 0.2s;
+        }
+
+        .next-button:hover {
+            background-color: #1e293b;
+        }
+
+        .result-screen {
+            display: none;
+            text-align: center;
+            padding: 50px 30px;
+        }
+
+        .result-icon {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+        }
+
+        .result-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .result-score {
+            font-size: 1.3rem;
+            color: #64748b;
+            margin-bottom: 35px;
+        }
+
+        .restart-button {
+            padding: 14px 35px;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .restart-button:hover {
+            background-color: #0369a1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="test-container">
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizArea">
+            <div class="header">
+                <h1>Week 8 Vocabulary Test</h1>
+                <p>Chapters 62 - 68 & Epilogue</p>
+            </div>
+            
+            <div class="quiz-body">
+                <div class="question-meta" id="questionMeta">Question 1 of 20</div>
+                <div class="context-box" id="contextBox">문맥 힌트가 들어갈 자리입니다.</div>
+                <div class="question-text" id="questionText">단어의 의미는?</div>
+                <div class="options-list" id="optionsList">
+                    <!-- Buttons will be dynamically generated -->
+                </div>
+            </div>
+
+            <div class="control-area">
+                <button class="next-button" id="nextButton" onclick="handleNext()">Next Question →</button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="resultArea" class="result-screen">
+            <div class="result-icon" id="resultIcon">✨</div>
+            <div class="result-title" id="resultTitle">Test Completed!</div>
+            <div class="result-score" id="resultScore">0 / 20</div>
+            <button class="restart-button" onclick="resetTest()">Try Again</button>
+        </div>
+    </div>
+
+    <script>
+        const wordList = [
+            { w: "Terror", m: "공포", c: "밤중에 쉽게 잠들지 못하게 만드는 근원적인 두려움을 뜻할 때 쓰인 단어입니다." },
+            { w: "Ability", m: "능력", c: "다람쥐 울리세스가 가지지 못한 한계(말하는 힘)를 표현할 때 쓰인 명사입니다." },
+            { w: "Highway", m: "고속도로", c: "차가 쌩쌩 달리는 넓고 긴 도로를 뜻하며, 버려진 가위를 발견했던 장소입니다." },
+            { w: "Strewn", m: "흩뿌려진/흩어진", c: "고속도로 주변에 버려진 물건들이 여기저기 어지럽게 널려 있는 모습을 표현합니다." },
+            { w: "Rusty", m: "녹슨", c: "오랜 시간 버려져 비바람을 맞아 붉은 녹이 슬어 있는 금속 가위의 상태를 묘사합니다." },
+            { w: "Plastic", m: "플라스틱", c: "닥터 미샴의 거실에 있는 인공 장식용 가짜 바나나의 재질을 설명할 때 쓰였습니다." },
+            { w: "Confess", m: "자백하다/인정하다", c: "엄마 필리스가 플로라에게 다람쥐를 납치해 버리려 했던 사실을 솔직하게 고백할 때 씁니다." },
+            { w: "Hush", m: "조용히 시키다/침묵", c: "불안해하거나 동요하는 사람을 다독이며 '쉿, 괜찮아'라고 침묵을 유도하는 행동입니다." },
+            { w: "Title", m: "제목", c: "울리세스가 타자기로 마침내 완성한 아름다운 영웅 시에 붙인 이름을 지칭할 때 쓰입니다." },
+            { w: "Squeeze", m: "쥐다/꽉 짜다", c: "불안을 덜어내고 안심하기 위해 상대방의 손을 꼭 쥐며 따뜻한 교감을 나눌 때의 행동입니다." },
+            { w: "Horizon", m: "지평선/수평선", c: "머나먼 곳에서 붉은 해가 찬란하게 떠오르는 하늘과 땅의 경계를 의미합니다." },
+            { w: "Expect", m: "기대하다/예상하다", c: "냉소주의의 벽을 허물고 마침내 기적이나 아름다운 일을 기다리는 마음가짐입니다." },
+            { w: "Wonderful", m: "놀라운/멋진", c: "가족과 이웃들이 마침내 화해하고 기적적인 순간을 마주한 행복한 피날레를 상징합니다." },
+            { w: "Miss", m: "놓치다", c: "주어진 기회나 시간에 제때 반응하지 못해 대상을 스쳐 보내는 것을 뜻합니다." },
+            { w: "Inability", m: "무능력/할 수 없음", c: "말을 직접 하고 싶지만 다람쥐로서 가질 수밖에 없는 선천적인 제약을 뜻합니다." },
+            { w: "Rejoice", m: "크게 기뻐하다", c: "울리세스가 무사히 가족의 품으로 복귀했을 때, 주변의 모두가 깊이 행복해할 때 쓴 동사입니다." },
+            { w: "Insomniac", m: "불면증 환자", c: "밤마다 고독과 고뇌 때문에 오랜 시간 잠들지 못하는 닥터 미샴의 고유한 상태를 표현합니다." },
+            { w: "Normalcy", m: "정상 상태", c: "일상의 소동이 가라앉고, 지극히 정상적이며 평범한 일상의 상태로 회귀할 때 쓰였습니다." },
+            { w: "Illusion", m: "환상/환각", c: "사실은 언제든 무너질 수 있는 덧없는 것으로, '평범함(Normalcy)이란 환상이다'에서 쓰였습니다." },
+            { w: "Ever-expanding", m: "끝없이 팽창하는", c: "윌리엄 스파이버가 끊임없이 계속 커지고 늘어나는 우주의 속성을 묘사할 때 쓴 표현입니다." }
+        ];
+
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let hasAnswered = false;
+
+        function shuffle(array) {
+            return array.sort(() => Math.random() - 0.5);
+        }
+
+        function loadQuestion() {
+            hasAnswered = false;
+            const currentItem = wordList[currentQuestionIdx];
+            
+            // UI 업데이트
+            document.getElementById('progressBar').style.width = `${((currentQuestionIdx + 1) / wordList.length) * 100}%`;
+            document.getElementById('questionMeta').innerText = `Question ${currentQuestionIdx + 1} of ${wordList.length}`;
+            document.getElementById('contextBox').innerText = `💡 [문맥 힌트] ${currentItem.c}`;
+            document.getElementById('questionText').innerText = `"${currentItem.w}"의 올바른 한국어 뜻은 무엇일까요?`;
+            document.getElementById('nextButton').style.display = 'none';
+
+            // 오답 보기 생성 (1개 정답 + 3개 오답 추출)
+            let choices = [currentItem.m];
+            while (choices.length < 4) {
+                let randomItem = wordList[Math.floor(Math.random() * wordList.length)];
+                if (!choices.includes(randomItem.m)) {
+                    choices.push(randomItem.m);
+                }
+            }
+            shuffle(choices);
+
+            // 보기 렌더링
+            const listContainer = document.getElementById('optionsList');
+            listContainer.innerHTML = '';
+            choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.className = 'option-button';
+                btn.innerText = choice;
+                btn.onclick = () => selectOption(btn, choice === currentItem.m);
+                listContainer.appendChild(btn);
+            });
+        }
+
+        function selectOption(selectedBtn, isCorrect) {
+            if (hasAnswered) return;
+            hasAnswered = true;
+
+            const buttons = document.querySelectorAll('.option-button');
+            const currentItem = wordList[currentQuestionIdx];
+
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                if (btn.innerText === currentItem.m) {
+                    btn.classList.add('correct');
+                }
+            });
+
+            if (isCorrect) {
+                score++;
+            } else {
+                selectedBtn.classList.add('wrong');
+            }
+
+            document.getElementById('nextButton').style.display = 'block';
+        }
+
+        function handleNext() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < wordList.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quizArea').style.display = 'none';
+            document.getElementById('resultArea').style.display = 'block';
+            document.getElementById('progressBar').style.width = '100%';
+
+            const scorePercent = (score / wordList.length) * 100;
+            let icon = "⭐";
+            let message = "Keep studying!";
+
+            if (scorePercent === 100) {
+                icon = "👑";
+                message = "Perfect! You've completely mastered the final vocabulary!";
+            } else if (scorePercent >= 80) {
+                icon = "🥳";
+                message = "Amazing! You are a true vocabulary superhero!";
+            } else if (scorePercent >= 50) {
+                icon = "👍";
+                message = "Good effort! Practice makes perfect!";
+            }
+
+            document.getElementById('resultIcon').innerText = icon;
+            document.getElementById('resultTitle').innerText = message;
+            document.getElementById('resultScore').innerText = `${score} / ${wordList.length} Correct (${scorePercent}%)`;
+        }
+
+        function resetTest() {
+            currentQuestionIdx = 0;
+            score = 0;
+            document.getElementById('quizArea').style.display = 'block';
+            document.getElementById('resultArea').style.display = 'none';
+            loadQuestion();
+        }
+
+        window.onload = loadQuestion;
+    </script>
+</body>
+</html>
